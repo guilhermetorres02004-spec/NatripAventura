@@ -137,6 +137,11 @@
             toggle.setAttribute('aria-label', shouldShow ? 'Ocultar senha' : 'Mostrar senha');
             toggle.setAttribute('aria-pressed', shouldShow ? 'true' : 'false');
             toggle.classList.toggle('active', shouldShow);
+
+            // Em mobile, garante foco no campo para abrir teclado imediatamente.
+            if (typeof input.focus === 'function') {
+                input.focus({ preventScroll: true });
+            }
         });
     }
     
